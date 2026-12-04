@@ -7,6 +7,7 @@ import 'package:vanter/widget_tree.dart';
 class VanterSplashscreen extends StatelessWidget {
   const VanterSplashscreen({super.key});
 
+  
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -116,7 +117,7 @@ class VanterSplashscreen extends StatelessWidget {
                     onPressed: () {
                       Navigator.pushReplacement(
                         context,
-                        MaterialPageRoute(builder: (context) => WidgetTree(),),
+                        MaterialPageRoute(builder: (context) => WidgetTree()),
                       );
                     },
                     child: Row(
