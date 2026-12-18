@@ -10,6 +10,6 @@ class VanterShelf extends StatefulWidget {
 class _VanterShelfState extends State<VanterShelf> {
   @override
   Widget build(BuildContext context) {
-    return const Scaffold();
+    return const Scaffold(body: Text("shelf"),);
   }
 }

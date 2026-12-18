@@ -29,7 +29,9 @@ class _VanterChatScreenState extends State<VanterChatScreen> {
     );
     return Scaffold(
       appBar: AppBar(
-        leading: Icon(Icons.arrow_back),
+        leading: IconButton(icon: Icon(Icons.arrow_back), onPressed: () {
+          Navigator.pop(context);
+        },),
         title: FutureBuilder(
           future: widget.ventResponse,
           builder: (context, snapshot) {
@@ -188,6 +190,55 @@ class _VanterChatScreenState extends State<VanterChatScreen> {
                             ),
                           ],
                         ),
+                      ),
+                      SizedBox(height: 26,),
+                      ExpansionTile(
+                        tilePadding: EdgeInsets.all(10),
+                        childrenPadding: EdgeInsets.all(15),
+                        collapsedShape: RoundedRectangleBorder(borderRadius: BorderRadiusGeometry.circular(15)),
+                        initiallyExpanded: true,
+                        title: Text(
+                          "Original Transcript",
+                          style: GoogleFonts.plusJakartaSans(
+                            fontSize: 20,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        leading: Container(
+                          padding: EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(100),
+                            color: const Color.fromARGB(255, 209, 230, 186),
+                          ),
+                          child: Icon(Icons.mic_none, color: AppColors.primary),
+                        ),
+                        backgroundColor: Colors.white,
+                        collapsedBackgroundColor:  Color.fromARGB(255, 241, 241, 241),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadiusGeometry.circular(15),
+                          side: BorderSide(color: const Color.fromARGB(255, 234, 227, 216))
+                        ),
+                        children: [
+                          IntrinsicHeight(
+                            child: Row(
+                              children: [
+                                SizedBox(
+                                 
+                                  child: VerticalDivider(color: Colors.grey.shade400, thickness: 3, width: 20, )),
+                                SizedBox(width: 10),
+                                Expanded(
+                                  child: Text(
+                                    vent.rawTranscript,
+                                    textWidthBasis: TextWidthBasis.parent,
+                                    style: GoogleFonts.plusJakartaSans(
+                                      fontStyle: FontStyle.italic,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),
