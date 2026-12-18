@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:vanter/app_colors.dart';
 import 'package:vanter/models/vanter_app_models.dart';
 
 class TodoTabbarView extends StatelessWidget {
@@ -33,7 +32,6 @@ class TodoTabbarView extends StatelessWidget {
                 contentPadding: EdgeInsets.all(8),
                 leading: Checkbox(
                   shape: RoundedRectangleBorder(
-                  
                     borderRadius: BorderRadiusGeometry.circular(100),
                   ),
 
@@ -42,7 +40,7 @@ class TodoTabbarView extends StatelessWidget {
                     //update the data and then setstate
                   },
                 ),
-               
+
                 title: Text(
                   "Draft 3-bullet response to budget constraints email",
                   style: GoogleFonts.plusJakartaSans(
@@ -51,7 +49,6 @@ class TodoTabbarView extends StatelessWidget {
                   ),
                 ),
                 shape: RoundedRectangleBorder(
-                 
                   borderRadius: BorderRadiusGeometry.circular(15),
                 ),
               ),

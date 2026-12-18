@@ -57,20 +57,25 @@ class _VanterNewVentSessionState extends State<VanterNewVentSession> {
     //   schema: schema,
     // );
 
-   //TODO: Remove Mock data
+    //TODO: Remove Mock data
     final Note note = Note.create(
       title: "Friday Presentation Anxiety", //result["note"]["title"],
-      body:"Feeling really anxious about the Friday presentation."// result["note"]["body"],
+      body: "Feeling really anxious about the Friday presentation.", // result["note"]["body"],
     );
 
     final Vent vent = Vent.create(
       title: "Call Mum, Groceries, and Presentation Anxiety", //result["title"],
       rawTranscript: "I need to call mum tomorrow at 5pm, buy rice and onions, and I'm feeling really anxious about the Friday presentation.", // _finalRecognizedText,
-      note: note ,
-      reminders: [ Reminder.create(event: "Call mum", dateToRemind: DateTime.parse("2026-12-03T17:00:00+01:00") )], // result["reminders"],
-      todos: [ Todo.create(task: "Buy rice and onions")], //result["todos"],
+      note: note,
+      reminders: [
+        Reminder.create(
+          event: "Call mum",
+          dateToRemind: DateTime.parse("2026-12-03T17:00:00+01:00"),
+        ),
+      ], // result["reminders"],
+      todos: [Todo.create(task: "Buy rice and onions")], //result["todos"],
     );
-   
+
     return vent;
   }
 

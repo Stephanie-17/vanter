@@ -182,7 +182,7 @@ class _VanterChatScreenState extends State<VanterChatScreen> {
                                 children: [
                                   TodoTabbarView(vent: vent),
                                   ReminderTabbarView(vent: vent),
-                                  NoteTabbarView(vent: vent)
+                                  NoteTabbarView(vent: vent),
                                 ],
                               ),
                             ),

@@ -5,11 +5,10 @@ import 'package:vanter/app_colors.dart';
 import 'package:vanter/screens/vanter_splashscreen.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
-
 // import 'package:vanter/screens/vanter_splashscreen.dart';
 
 void main() async {
-   await dotenv.load(fileName: ".env");
+  await dotenv.load(fileName: ".env");
   //Initialising hive.
   WidgetsFlutterBinding.ensureInitialized();
   await Hive.initFlutter();

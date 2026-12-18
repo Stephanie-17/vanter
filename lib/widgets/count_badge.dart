@@ -12,10 +12,17 @@ class CountBadge extends StatelessWidget {
       constraints: BoxConstraints(minHeight: 20, minWidth: 20),
       padding: EdgeInsets.symmetric(horizontal: 7, vertical: 3),
       decoration: BoxDecoration(
-        color: isSelected ?  AppColors.secondary : Colors.grey.shade400,
+        color: isSelected ? AppColors.secondary : Colors.grey.shade400,
         borderRadius: BorderRadius.circular(100),
       ),
-      child: Text("$count ", style: TextStyle(fontSize: 11, color: isSelected ? Colors.white : Colors.grey.shade600, fontWeight: FontWeight.bold )),
+      child: Text(
+        "$count ",
+        style: TextStyle(
+          fontSize: 11,
+          color: isSelected ? Colors.white : Colors.grey.shade600,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
     );
   }
 }

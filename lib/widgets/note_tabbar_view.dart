@@ -11,12 +11,12 @@ class NoteTabbarView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(top:27.0),
+      padding: const EdgeInsets.only(top: 27.0),
       child: Card(
         elevation: 2,
         shape: RoundedRectangleBorder(
           side: BorderSide(color: const Color.fromARGB(255, 219, 217, 214)),
-          borderRadius: BorderRadiusGeometry.circular(15)
+          borderRadius: BorderRadiusGeometry.circular(15),
         ),
         color: Color.fromARGB(255, 243, 243, 243),
         child: Padding(
@@ -24,13 +24,29 @@ class NoteTabbarView extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(vent.note!.title, style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w600, fontSize: 18),),
-              SizedBox(height: 2,),
-              Text(DateFormat("dd MMMM • hh:mm a").format(vent.createdAt), style: GoogleFonts.plusJakartaSans(fontSize: 10, color: AppColors.primary, fontWeight: FontWeight.w700),),
-              SizedBox(height: 5,),
+              Text(
+                vent.note!.title,
+                style: GoogleFonts.plusJakartaSans(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 18,
+                ),
+              ),
+              SizedBox(height: 2),
+              Text(
+                DateFormat("dd MMMM • hh:mm a").format(vent.createdAt),
+                style: GoogleFonts.plusJakartaSans(
+                  fontSize: 10,
+                  color: AppColors.primary,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              SizedBox(height: 5),
               Divider(),
-              SizedBox(height: 5,),
-              Text(vent.note!.body, style: GoogleFonts.plusJakartaSans(color: Colors.black)),
+              SizedBox(height: 5),
+              Text(
+                vent.note!.body,
+                style: GoogleFonts.plusJakartaSans(color: Colors.black),
+              ),
             ],
           ),
         ),

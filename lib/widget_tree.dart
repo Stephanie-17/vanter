@@ -43,12 +43,10 @@ class WidgetTree extends StatelessWidget {
           return NavigationBar(
             destinations: [
               NavigationDestination(icon: Icon(Icons.mic), label: "Vent"),
-              NavigationDestination(icon: Icon(Icons.shelves), label: "Shelf",)
-
+              NavigationDestination(icon: Icon(Icons.shelves), label: "Shelf"),
             ],
             onDestinationSelected: (value) => selectedPage.value = value,
             selectedIndex: value,
-
           );
         },
       ),

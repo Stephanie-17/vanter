@@ -28,11 +28,11 @@ class ReminderTabbarView extends StatelessWidget {
     return Column(
       children: vent.reminders!.map((reminder) {
         return Padding(
-          padding: const EdgeInsets.only(top:24.0),
+          padding: const EdgeInsets.only(top: 24.0),
           child: Card(
             shape: RoundedRectangleBorder(
               side: BorderSide(color: const Color.fromARGB(255, 198, 197, 195)),
-              borderRadius: BorderRadiusGeometry.circular(15)
+              borderRadius: BorderRadiusGeometry.circular(15),
             ),
             color: Colors.grey.shade100,
             elevation: 2,
@@ -49,19 +49,29 @@ class ReminderTabbarView extends StatelessWidget {
                       color: const Color.fromARGB(255, 209, 230, 186),
                     ),
                     child: Icon(Icons.calendar_today, color: AppColors.primary),
-                    
                   ),
-                  SizedBox(width: 10,),
+                  SizedBox(width: 10),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
                         "${dayLabel(reminder.dateToRemind)}, ${DateFormat("hh:mm a").format(reminder.dateToRemind)}",
-                        style: GoogleFonts.plusJakartaSans(color: const Color.fromARGB(255, 67, 106, 25), fontWeight: FontWeight.w600, fontSize: 12),
+                        style: GoogleFonts.plusJakartaSans(
+                          color: const Color.fromARGB(255, 67, 106, 25),
+                          fontWeight: FontWeight.w600,
+                          fontSize: 12,
+                        ),
                       ),
-                      SizedBox(height: 8,),
-                      Text(reminder.event, style: GoogleFonts.plusJakartaSans(fontSize: 18, color: Colors.black, fontWeight: FontWeight.w600),)
-                    ]
+                      SizedBox(height: 8),
+                      Text(
+                        reminder.event,
+                        style: GoogleFonts.plusJakartaSans(
+                          fontSize: 18,
+                          color: Colors.black,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
