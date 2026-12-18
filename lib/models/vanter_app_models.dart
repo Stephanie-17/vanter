@@ -1,5 +1,5 @@
 class Vent {
-  final String id;
+  final int id;
   final DateTime createdAt;
   final String title;
   final String rawTranscript;
@@ -28,10 +28,28 @@ class Vent {
       "reminders": reminders,
     };
   }
+
+  factory Vent.create({
+    required String title,
+    required String rawTranscript,
+    required Note note,
+    required List<Todo>? todos,
+    required List<Reminder>? reminders,
+  }) {
+    return Vent(
+      id: DateTime.now().millisecondsSinceEpoch,
+      createdAt: DateTime.now(),
+      title: title,
+      rawTranscript: rawTranscript,
+      note: note,
+      todos: todos,
+      reminders: reminders,
+    );
+  }
 }
 
 class Note {
-  final String id;
+  final int id;
   final String title;
   final String body;
 
@@ -44,10 +62,18 @@ class Note {
   factory Note.fromMap(Map<String, dynamic> map) {
     return Note(id: map["id"], title: map["title"], body: map["body"]);
   }
+
+  factory Note.create({required String title, required String body}) {
+    return Note(
+      id: DateTime.now().millisecondsSinceEpoch,
+      title: title,
+      body: body,
+    );
+  }
 }
 
 class Todo {
-  final String id;
+  final int id;
   final DateTime createdAt;
   final String task;
   bool isChecked;
@@ -76,10 +102,19 @@ class Todo {
       isChecked: map["isChecked"],
     );
   }
+
+  factory Todo.create({required String task}) {
+    return Todo(
+      id: DateTime.now().millisecondsSinceEpoch,
+      createdAt: DateTime.now(),
+      task: task,
+      isChecked: false,
+    );
+  }
 }
 
 class Reminder {
-  final String id;
+  final int id;
   final DateTime createdAt;
   final String event;
   final DateTime dateToRemind;
@@ -106,6 +141,18 @@ class Reminder {
       createdAt: map["createdAt"],
       event: map["event"],
       dateToRemind: map["dateToRemind"],
+    );
+  }
+
+  factory Reminder.create({
+    required String event,
+    required DateTime dateToRemind,
+  }) {
+    return Reminder(
+      id: DateTime.now().millisecondsSinceEpoch,
+      createdAt: DateTime.now(),
+      event: event,
+      dateToRemind: dateToRemind,
     );
   }
 }

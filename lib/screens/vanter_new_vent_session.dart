@@ -3,6 +3,8 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:manual_speech_to_text/manual_speech_to_text.dart';
 import 'package:vanter/constants/ai_prompt.dart';
 import 'package:vanter/constants/ai_scheme.dart';
+import 'package:vanter/models/vanter_app_models.dart';
+import 'package:vanter/screens/vanter_chat_screen.dart';
 // import 'package:speech_to_text/speech_recognition_result.dart';
 // import 'package:speech_to_text/speech_to_text.dart';
 import 'package:vanter/services/ai_service.dart';
@@ -40,23 +42,36 @@ class _VanterNewVentSessionState extends State<VanterNewVentSession> {
     );
   }
 
-  void processWithAi(String userInput) async {
-    final String prompt = geminiPrompt;
+  Future<Vent> processWithAi(String userInput) async {
+    // final String prompt = geminiPrompt;
 
-    final Map<String, dynamic> schema = geminiSchema;
-    final gemini = GeminiService(
-      apiKey: const String.fromEnvironment('GEMINI_API_KEY'),
-      model: "gemini-4-hydrogen",
+    // final Map<String, dynamic> schema = geminiSchema;
+    // final gemini = GeminiService(
+    //   apiKey: const String.fromEnvironment('GEMINI_API_KEY'),
+    //   model: "gemini-4-hydrogen",
+    // );
+
+    // var result = await gemini.generateResponse(
+    //   userInput: userInput,
+    //   prompt: prompt,
+    //   schema: schema,
+    // );
+
+   //TODO: Remove Mock data
+    final Note note = Note.create(
+      title: "Friday Presentation Anxiety", //result["note"]["title"],
+      body:"Feeling really anxious about the Friday presentation."// result["note"]["body"],
     );
 
-    final result = await gemini.generateResponse(
-      userInput: userInput,
-      prompt: prompt,
-      schema: schema,
+    final Vent vent = Vent.create(
+      title: "Call Mum, Groceries, and Presentation Anxiety", //result["title"],
+      rawTranscript: "I need to call mum tomorrow at 5pm, buy rice and onions, and I'm feeling really anxious about the Friday presentation.", // _finalRecognizedText,
+      note: note ,
+      reminders: [ Reminder.create(event: "Call mum", dateToRemind: DateTime.parse("2026-12-03T17:00:00+01:00") )], // result["reminders"],
+      todos: [ Todo.create(task: "Buy rice and onions")], //result["todos"],
     );
-
-    print(result["summary"]);
-    print(result["priority"]);
+   
+    return vent;
   }
 
   @override
@@ -153,8 +168,16 @@ class _VanterNewVentSessionState extends State<VanterNewVentSession> {
                       SizedBox(height: 15),
                       FilledButton(
                         onPressed: () {
-                          processWithAi(
+                          final vent = processWithAi(
                             "Okay so um, I need to, wait, first the landlord, no, my sister's birthday is on the 15th, and I haven't bought anything, and honestly I'm stressed. Plus, I need to buy coffee tomorrow, call mum at 5, and I am worried about the launch.",
+                          );
+
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>
+                                  VanterChatScreen(ventResponse: vent),
+                            ),
                           );
                         },
                         child: Row(
