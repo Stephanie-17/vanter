@@ -12,7 +12,7 @@ void main() async {
   //Initialising hive.
   WidgetsFlutterBinding.ensureInitialized();
   await Hive.initFlutter();
-  Hive.openBox("notes");
+  Hive.openBox("vents");
   runApp(const MyApp());
 }
 
