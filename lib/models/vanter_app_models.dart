@@ -1,5 +1,5 @@
 class Vent {
-  final int id;
+  final String id;
   final DateTime createdAt;
   final String title;
   final String rawTranscript;
@@ -23,12 +23,20 @@ class Vent {
       "createdAt": createdAt,
       "title": title,
       "rawTranscript": rawTranscript,
-      "note": note,
-      "todos": todos,
-      "reminders": reminders,
+      "note": note?.toMap(),
+      "todos": todos?.map((t) => t.toMap()).toList(),
+      "reminders": reminders?.map((rem) => rem.toMap()).toList(),
     };
   }
 
+  factory Vent.fromMap(Map<String, dynamic> map) {
+    return Vent(
+      id: map["id"],
+      createdAt: map["createdAt"],
+      title: map["title"],
+      rawTranscript: map["rawTranscript"],
+    );
+  }
   factory Vent.create({
     required String title,
     required String rawTranscript,
@@ -37,7 +45,7 @@ class Vent {
     required List<Reminder>? reminders,
   }) {
     return Vent(
-      id: DateTime.now().millisecondsSinceEpoch,
+      id: DateTime.now().millisecondsSinceEpoch.toString(),
       createdAt: DateTime.now(),
       title: title,
       rawTranscript: rawTranscript,
@@ -49,7 +57,7 @@ class Vent {
 }
 
 class Note {
-  final int id;
+  final String id;
   final String title;
   final String body;
 
@@ -65,7 +73,7 @@ class Note {
 
   factory Note.create({required String title, required String body}) {
     return Note(
-      id: DateTime.now().millisecondsSinceEpoch,
+      id: DateTime.now().millisecondsSinceEpoch.toString(),
       title: title,
       body: body,
     );
@@ -73,7 +81,7 @@ class Note {
 }
 
 class Todo {
-  final int id;
+  final String id;
   final DateTime createdAt;
   final String task;
   bool isChecked;
@@ -105,7 +113,7 @@ class Todo {
 
   factory Todo.create({required String task}) {
     return Todo(
-      id: DateTime.now().millisecondsSinceEpoch,
+      id: DateTime.now().millisecondsSinceEpoch.toString(),
       createdAt: DateTime.now(),
       task: task,
       isChecked: false,
@@ -114,7 +122,7 @@ class Todo {
 }
 
 class Reminder {
-  final int id;
+  final String id;
   final DateTime createdAt;
   final String event;
   final DateTime dateToRemind;
@@ -149,7 +157,7 @@ class Reminder {
     required DateTime dateToRemind,
   }) {
     return Reminder(
-      id: DateTime.now().millisecondsSinceEpoch,
+      id: DateTime.now().millisecondsSinceEpoch.toString(),
       createdAt: DateTime.now(),
       event: event,
       dateToRemind: dateToRemind,

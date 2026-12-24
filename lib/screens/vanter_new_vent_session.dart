@@ -4,6 +4,7 @@ import 'package:manual_speech_to_text/manual_speech_to_text.dart';
 import 'package:vanter/constants/ai_prompt.dart';
 import 'package:vanter/constants/ai_scheme.dart';
 import 'package:vanter/models/vanter_app_models.dart';
+import 'package:vanter/providers/vanter_vent_service.dart';
 import 'package:vanter/screens/vanter_chat_screen.dart';
 // import 'package:speech_to_text/speech_recognition_result.dart';
 // import 'package:speech_to_text/speech_to_text.dart';
@@ -75,6 +76,11 @@ class _VanterNewVentSessionState extends State<VanterNewVentSession> {
       ], // result["reminders"],
       todos: [Todo.create(task: "Buy rice and onions")], //result["todos"],
     );
+
+   setState(() {
+      VanterVentService().saveVent(vent);
+   });
+   
 
     return vent;
   }
