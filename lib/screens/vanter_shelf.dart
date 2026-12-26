@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:vanter/app_colors.dart';
+import 'package:vanter/models/vanter_app_models.dart';
 import 'package:vanter/providers/vanter_vent_service.dart';
+import 'package:vanter/screens/vanter_chat_screen.dart';
 
 class VanterShelf extends StatefulWidget {
   const new({super.key});
@@ -105,6 +107,7 @@ class _VanterShelfState extends State<VanterShelf> {
                 spacing: 20,
                 children: vents.map((vent) {
                   return ListTile(
+                    onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => VanterChatScreen(ventResponse: Future.value(vent)),)),
                     tileColor: Colors.white,
                     shape: RoundedRectangleBorder(
                       side: BorderSide(color: Colors.grey.shade300),
