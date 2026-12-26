@@ -35,8 +35,12 @@ class Vent {
       createdAt: map["createdAt"],
       title: map["title"],
       rawTranscript: map["rawTranscript"],
+      reminders: (map["reminders"] as List?)?.map((rem) => Reminder.fromMap(Map<String, dynamic>.from(rem))).toList(),
+      todos: (map["todos"] as List?)?.map((todo) => Todo.fromMap(Map<String, dynamic>.from(todo))).toList(),
+      note: map["note"] == null ? null : Note.fromMap(Map<String, dynamic>.from(map["note"]))
     );
   }
+
   factory Vent.create({
     required String title,
     required String rawTranscript,

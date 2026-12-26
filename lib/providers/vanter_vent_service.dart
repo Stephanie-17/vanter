@@ -6,7 +6,7 @@ class VanterVentService {
 
   Future<void> saveVent(Vent vent) {
     var convertedVent = vent.toMap();
-   
+
     return _box.put(vent.id, convertedVent);
   }
 
@@ -19,7 +19,7 @@ class VanterVentService {
       raw,
     ); //converts a raw Map<dynamic, dynamic> to a Map<String, dynamic>
     final convertedVent = Vent.fromMap(map); //this converts a map to a Note
-    
+
     return convertedVent;
   }
 
@@ -34,5 +34,15 @@ class VanterVentService {
 
   Future<void> deleteVent(String id) {
     return _box.delete(id);
+  }
+
+  int? getTodoCount() {
+    var vents = getAllVents();
+    int todoCount = 0;
+    for (var vent in vents) {
+      todoCount += vent.todos?.length ?? 0;
+    }
+
+    return todoCount;
   }
 }
